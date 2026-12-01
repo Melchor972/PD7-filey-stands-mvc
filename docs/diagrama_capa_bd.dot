@@ -1,0 +1,13 @@
+digraph BD {
+  rankdir=TB; fontname="Helvetica"; node [fontname="Helvetica", fontsize=11, shape=record, style=filled, fillcolor="#f7f7f7"]; edge [fontname="Helvetica", fontsize=10];
+  labelloc=t; label="Separacion de la conexion y de las operaciones en la BD (incluye PAGOS)";
+  ConexionBD [label="{ConexionBD  (UNICA responsable de la conexion)|+getConexion(): Connection\l+getPropiedad(clave, porDefecto): String\l}", fillcolor="#d5f5e3"];
+  StandDAO [label="{StandDAO|CRUD tabla stand\l+listarTodos / obtenerPorId\l+insertar / actualizar / eliminar\l}"];
+  EditorialDAO [label="{EditorialDAO|CRUD tabla editorial\l+listarTodos / obtenerPorId\l+insertar / actualizar / eliminar\l}"];
+  ReservacionDAO [label="{ReservacionDAO|CRUD tabla reservacion\l+listarTodos / obtenerPorId\l+contarPorStand / contarPorEditorial\l+insertar / actualizar / eliminar\l}"];
+  PagoDAO [label="{PagoDAO  (NUEVO)|CRUD tabla pago\l+listarTodos / obtenerPorId\l+listarPorMes(anio, mes)\l+listarPorReservacion(id)\l+totalPagado(id) / contarPorReservacion(id)\l+insertar / actualizar / eliminar\l}", fillcolor="#e8daef"];
+  InicializadorBD [label="{InicializadorBD|+inicializar()\l+probarConexion()\l}"];
+  DB [label="Base de datos\n(stand, editorial, reservacion, pago)", shape=cylinder, fillcolor="#fdebd0"];
+  StandDAO -> ConexionBD [style=dashed, label="getConexion()"]; EditorialDAO -> ConexionBD [style=dashed]; ReservacionDAO -> ConexionBD [style=dashed]; PagoDAO -> ConexionBD [style=dashed]; InicializadorBD -> ConexionBD [style=dashed];
+  ConexionBD -> DB [label="JDBC (DriverManager)"];
+}
