@@ -6,6 +6,30 @@
 
 Para agregar los nuevos listados de editoriales pagadas y con saldo pendiente, se aprovechó la estructura existente del sistema siguiendo la arquitectura MVC. Primero, se relacionaron las tablas de editoriales, reservaciones y pagos mediante consultas SQL que permitieron calcular el costo total, el monto pagado y el saldo pendiente de cada editorial. Después, se creó una clase para almacenar esta información resumida y un método en la capa de acceso a datos que genera dichos cálculos. En el controlador se implementaron dos métodos que clasifican las editoriales según su saldo pendiente: las que ya liquidaron todos sus pagos y las que aún presentan adeudos. Finalmente, se modificó la vista y el programa principal para mostrar ambos listados. Con esta implementación se añadieron nuevas funcionalidades sin modificar la base de datos ni duplicar código, reutilizando la misma lógica de cálculo para generar ambos reportes.
 
+Pasos para la implementación de las listas 
+1.-Agregación de la información de los pagos lo primero que se realizo fue relacionar la información de tres tablas existentes en nuestra base de datos: editorial, reservación y pago, no era suficiente consultar los pagos individualmente, sino que necesitamos agruparlos y realizar una sumatoria para determinar la situación de cada editorial, para realizar esta agregación utilizamos las siguientes funciones e instrucciones de SQL:
+SUM: permite sumar los costos de las reservaciones y los abonos realizados.
+GROUP BY: permite agrupar los registros correspondientes a una misma reservación y posteriormente a una misma editorial.
+JOIN: permite relacionar las editoriales con sus reservaciones.
+LEFT JOIN: permite incluir las reservaciones que todavía no tienen ningún pago registrado.  
+COALESCE: permite considerar como cero el monto pagado cuando no existen abonos registrados.
+CASE WHEN: permite calcular los saldos pendientes por reservación sin generar saldos negativos 
+
+2.- Creación de una nueva clase en el modeloSe agregó la clase ResumenPagoEditorial.java, cuya finalidad es representar la información obtenida después de realizar las consultas a la base de datos. Esta clase contiene los siguientes atributos: AtributoDescripciónidEditorialIdentificador de la editorial.nombreNombre de la editorial.costoTotalCosto acumulado de sus reservaciones.totalPagadoSumatoria de los pagos realizados.saldoPendienteCantidad que todavía debe cubrir. No fue necesario crear una nueva tabla en la base de datos, debido a que existen registros existentes y los aprovechamos, y solo las llamamos.
+
+3.- A datosDentro de la clase PagoDAO.java, agregamos un nuevo método denominado listarResumenPorEditorial(), obtener la información de las editoriales, calcular sus costos y pagos acumulados y convertir los resultados en una lista de objetos de tipo ResumenPagoEditorial. Para determinar el saldo pendiente de cada reservación se utiliza la siguiente operación: [ Saldo\ pendiente=Costo\ total-Total\ pagado] Posteriormente, se acumulan los saldos pendientes de todas las reservaciones pertenecientes a una misma editorial.
+
+4. Modificación del controlador de pagos, agregamos dos métodos que permiten clasificar las editoriales, lista de editoriales que cumplieron su pago: 
+•	El método listarEditorialesPagadas(), el cual obtiene el resumen de las editoriales y utiliza la función filter() de los Streams de Java para seleccionar únicamente aquellas cuyo saldo pendiente sea igual a cero.
+•	El método listarSaldosPendientes(), que funciona de manera similar al anterior, pero selecciona aquellas editoriales cuyo saldo pendiente sea mayor que cero. Con esto conseguimos reutilizar una misma consulta a la base de datos para generar dos listados diferentes, evitando duplicar la lógica de cálculo. 
+
+5. Dentro de la clase ConsolaVista.java, agregamos el método mostrarResumenEditoriales(), encargado de recibir las listas generadas por el controlador y presentar la información de manera organizada en la consola, este método es reutilizado para mostrar ambos listados, incluyendo el nombre de la editorial, su identificador, costo total, monto pagado y saldo pendiente. También muestra la cantidad de editoriales que pertenecen a cada lista y la sumatoria de los saldos pendientes.
+
+6. El archivo Main.java para invocar los dos nuevos métodos del controlador y presentar sus resultados mediante la vista.
+
+Conclusión de la modificación con esta implementación logramos ampliar las funcionalidades del sistema sin modificar la estructura original de la base de datos ni afectar las operaciones existentes. aplicamos conceptos: la encapsulación, la abstracción, la reutilización de código. Como resultado, el sistema permite identificar automáticamente qué editoriales han cumplido con sus obligaciones de pago y cuáles todavía tienen un saldo pendiente, facilitando el control administrativo y financiero de las reservaciones de stands de la FILEY. Los listados se calculan cada vez que son consultados, por lo que reflejan los pagos registrados en la base de datos en ese momento. 
+
+
 # Requisitos
 Requisitos Funcionales (RF)
 
