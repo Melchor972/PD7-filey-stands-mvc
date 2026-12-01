@@ -3,7 +3,8 @@
 2.- listado dos: lista de saldo para cumplir el saldo
 
 # Explicacion (a Texto) 
-Se agregaron dos nuevos listados al sistema: uno para mostrar las editoriales que ya liquidaron sus pagos y otro para identificar las que aún tienen saldo pendiente. Para ello, se realizó una consulta que relaciona las tablas de editoriales, reservaciones y pagos, calculando el total a pagar, el monto abonado y el saldo restante de cada editorial. Posteriormente, mediante métodos en el controlador, la información se clasificó en dos listas (pagadas y pendientes) y se mostró en la vista, reutilizando la misma lógica de cálculo y respetando la arquitectura MVC del proyecto.
+
+Para agregar los nuevos listados de editoriales pagadas y con saldo pendiente, se aprovechó la estructura existente del sistema siguiendo la arquitectura MVC. Primero, se relacionaron las tablas de editoriales, reservaciones y pagos mediante consultas SQL que permitieron calcular el costo total, el monto pagado y el saldo pendiente de cada editorial. Después, se creó una clase para almacenar esta información resumida y un método en la capa de acceso a datos que genera dichos cálculos. En el controlador se implementaron dos métodos que clasifican las editoriales según su saldo pendiente: las que ya liquidaron todos sus pagos y las que aún presentan adeudos. Finalmente, se modificó la vista y el programa principal para mostrar ambos listados. Con esta implementación se añadieron nuevas funcionalidades sin modificar la base de datos ni duplicar código, reutilizando la misma lógica de cálculo para generar ambos reportes.
 
 # Requisitos
 Requisitos Funcionales (RF)
@@ -49,6 +50,11 @@ RNF-07. Documentación Técnica, Diagramas y Entrega en Repositorio: El reposito
 RNF-08. Compatibilidad de Entorno y Gestión de Dependencias: El proyecto debe gestionarse con Apache Maven (pom.xml) para resolver dependencias y compilar/ejecutar de forma reproducible en Visual Studio Code.RNF-09. Coherencia de Tipos de Datos entre SQL y Java: El esquema relacional en schema.sql debe emplear tipos de datos compatibles con los tipos en Java (incluyendo montos/costos y fechas para el control de plazos y pagos mensuales) para evitar pérdidas de precisión o errores de mapeo.
 
 # Diagrama de clases 
+<img width="4247" height="1270" alt="diagrama_clases" src="https://github.com/user-attachments/assets/0d380289-5fb8-4aff-abad-e0ffc7c91157" />
 
 
 # Diagrama Relacion-Entidad
+<img width="1352" height="426" alt="diagrama_er" src="https://github.com/user-attachments/assets/562ef031-25f7-4ac3-aa6b-0068f0e3fdd5" />
+
+
+
